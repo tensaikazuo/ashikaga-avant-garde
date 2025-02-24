@@ -12,16 +12,39 @@ import { marked } from "marked"; // ✅ MarkdownをHTMLに変換
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const poemsDir = "./poems";
-// const outputDir = "./poems"; // Where to generate HTML files
+const outputDir = "./poems"; // Where to generate HTML files
 
 const poems = fs.readdirSync(poemsDir)
   .filter((file) => file.endsWith(".md"))
   .map((file) => {
     const content = fs.readFileSync(path.join(poemsDir, file), "utf-8");
-    //  const { data } = matter(content);
     const { data, content: mdContent } = matter(content); // Extract metadata & content
+    const slug = path.basename(file, ".md");
+      
+    // ✅ Ensure the directory exists
+    const poemOutputDir = path.join(outputDir, slug);
+    if (!fs.existsSync(poemOutputDir)) {
+      fs.mkdirSync(poemOutputDir, { recursive: true });
+    }
+    // ✅ Generate `index.html` for each poem
+    fs.writeFileSync(
+      path.join(poemOutputDir, "index.html"),
+      `<!DOCTYPE html>
+      <html lang="ja">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>${data.title || "Untitled"}</title>
+      </head>
+      <body>
+        <div id="root"></div>
+        <script type="module" src="/src/poem-page.jsx"></script>
+      </body>
+      </html>`
+    );
+
     return {
-      slug: path.basename(file, ".md"),
+      slug,
       title: data.title || "Untitled",
       content: marked(mdContent), // ✅ MarkdownをHTMLに変換
     };
