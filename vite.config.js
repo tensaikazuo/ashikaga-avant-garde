@@ -26,6 +26,10 @@ const poems = fs.readdirSync(poemsDir)
     if (!fs.existsSync(poemOutputDir)) {
       fs.mkdirSync(poemOutputDir, { recursive: true });
     }
+
+    // ✅ MarkdownをHTMLに変換
+    const poemHtml = marked(mdContent);
+
     // ✅ Generate `index.html` for each poem
     fs.writeFileSync(
       path.join(poemOutputDir, "index.html"),
@@ -37,8 +41,9 @@ const poems = fs.readdirSync(poemsDir)
         <title>${data.title || "Untitled"}</title>
       </head>
       <body>
-        <div id="root"></div>
-        <script type="module" src="/src/poem-page.jsx"></script>
+        <article>
+          ${poemHtml}
+        </article>
       </body>
       </html>`
     );
@@ -46,7 +51,7 @@ const poems = fs.readdirSync(poemsDir)
     return {
       slug,
       title: data.title || "Untitled",
-      content: marked(mdContent), // ✅ MarkdownをHTMLに変換
+      content: poemHtml,
     };
   });
 
