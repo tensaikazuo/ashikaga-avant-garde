@@ -6,6 +6,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
 import matter from "gray-matter";
+import { marked } from "marked"; // ✅ MarkdownをHTMLに変換
 
 // Get the current directory
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -22,7 +23,7 @@ const poems = fs.readdirSync(poemsDir)
     return {
       slug: path.basename(file, ".md"),
       title: data.title || "Untitled",
-      content: mdContent, // Keep raw markdown content for now
+      content: marked(mdContent), // ✅ MarkdownをHTMLに変換
     };
   });
 

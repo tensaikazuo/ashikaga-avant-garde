@@ -15,7 +15,6 @@ export default function PoemPage() {
 
   return poem ? (
     <article>
-      <h1>{poem.title}</h1>
       <div dangerouslySetInnerHTML={{ __html: poem.content }} />
     </article>
   ) : (
