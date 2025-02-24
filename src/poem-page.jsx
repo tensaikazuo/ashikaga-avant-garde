@@ -1,29 +1,18 @@
-import { poems } from "./poems-data";
-// import React from "react";
 import { createRoot } from "react-dom/client";
-import { useState, useEffect } from "react"
 
-export default function PoemPage() {
-  // const [slug, setSlug] = useState("");
-  const [poem, setPoem] = useState(null);
-
-  useEffect(() => {
-    const pathSlug = window.location.pathname.split("/").slice(-2, -1)[0];
-    // setSlug(pathSlug);
-    setPoem(poems.find((p) => p.slug === pathSlug));
-  }, []); // Run only on mount
-
-  return poem ? (
-    <article>
-      <div dangerouslySetInnerHTML={{ __html: poem.content }} />
-    </article>
-  ) : (
-    <p>Poem not found</p>
+// ✅ ナビゲーションバーコンポーネント
+const Navbar = () => {
+  return (
+    <nav style={{ background: "#333", color: "#fff", padding: "10px" }}>
+      <a href="/" style={{ color: "#fff", marginRight: "15px" }}>Home</a>
+      <a href="/about" style={{ color: "#fff" }}>About</a>
+    </nav>
   );
 }
 
-// ✅ Mount React
-if (document.getElementById("root")) {
-  console.log("🚀 Mounting React...");
-  createRoot(document.getElementById("root")).render(<PoemPage />);
+// ✅ React をマウントする
+const reactRoot = document.getElementById("react-root");
+if (reactRoot) {
+  createRoot(reactRoot).render(<Navbar />);
 }
+

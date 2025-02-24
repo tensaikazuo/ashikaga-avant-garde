@@ -41,9 +41,11 @@ const poems = fs.readdirSync(poemsDir)
         <title>${data.title || "Untitled"}</title>
       </head>
       <body>
+        <header id="react-root"></header> <!-- ✅ Reactのコンポーネントをマウントする場所 -->
         <article>
           ${poemHtml}
         </article>
+        <script type="module" src="/src/poem-page.jsx"></script> <!-- ✅ Reactのナビゲーションを追加 -->
       </body>
       </html>`
     );
@@ -68,8 +70,8 @@ export default defineConfig({
       },
     },
   },
-  envPrefix: "VITE_", // ✅ Required for import.meta.env
+  /*envPrefix: "VITE_", // ✅ Required for import.meta.env
   define: {
     "import.meta.env.VITE_POEMS": JSON.stringify(poems), // ✅ Pass as environment variable
-  },
+  },*/
 });
