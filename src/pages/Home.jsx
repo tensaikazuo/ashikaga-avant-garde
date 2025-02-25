@@ -1,13 +1,23 @@
+import { useMemo } from "react";
 import { poems } from '../poems-data';
 
 const Home = () => {
-  // `date` を `Date` オブジェクトに変換
-  const sortedPoems = [...poems]
-    .map((poem) => ({
-      ...poem,
-      date: new Date(poem.date), // ここで Date に変換
-    }))
-    .sort((a, b) => b.date - a.date);
+  // ✅ 日付でソート（降順: 新しい日付が先）
+  const sortedPoems = useMemo(() => {
+    return [...poems]
+      .map((poem) => ({ ...poem, date: new Date(poem.date) })) // Dateオブジェクトに変換
+      .sort((a, b) => b.date - a.date); // 降順ソート
+  }, []);
+
+  // ✅ 最新の作品（ソート済みの先頭）
+  const featuredPoem = sortedPoems[0];
+
+  // ✅ 最新の作品を除いたリスト
+  const otherPoems = sortedPoems.slice(1);
+
+  // ✅ 日付をフォーマットする関数
+  const formatDate = (date) => date.toLocaleDateString("ja-JP");
+
   return (
     <>
     <div>
@@ -17,12 +27,23 @@ const Home = () => {
     </div>
     <div>
       <h2>New Poems</h2>
+      {/* ✅ 最新の作品を直接表示 */}
+      <section>
+        <h3>{featuredPoem.title}</h3>
+        <p>{formatDate(featuredPoem.date)}</p> {/* ✅ フォーマット済みの日付 */}
+        <div dangerouslySetInnerHTML={{ __html: featuredPoem.content }} />
+      </section>
+
+      <hr />
+
+      {/* ✅ 他の作品をリンクリストとして表示 */}
+      <h2>Other Poems</h2>
+
       <ul>
-        {sortedPoems.map((poem) => (
+        {otherPoems.map((poem) => (
           <li key={poem.slug}>
-            <a href={`/poems/${poem.slug}/index.html`}>
-              {poem.title} ({poem.date.toLocaleDateString()})
-            </a>
+            <a href={`/poems/${poem.slug}/`}>{poem.title}</a> -{" "}
+            {formatDate(poem.date)} {/* ✅ フォーマット済みの日付 */}
           </li>
         ))}
       </ul>

@@ -16,3 +16,5 @@ if (reactRoot) {
   createRoot(reactRoot).render(<Navbar />);
 }
 
+export default Navbar;
+
