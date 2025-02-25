@@ -20,6 +20,8 @@ const poems = fs.readdirSync(poemsDir)
     const content = fs.readFileSync(path.join(poemsDir, file), "utf-8");
     const { data, content: mdContent } = matter(content); // Extract metadata & content
     const slug = path.basename(file, ".md");
+    // ✅ `date` を ISO 8601 形式の文字列にする
+    const date = data.date ? new Date(data.date).toISOString() : new Date().toISOString();
       
     // ✅ Ensure the directory exists
     const poemOutputDir = path.join(outputDir, slug);
@@ -54,6 +56,7 @@ const poems = fs.readdirSync(poemsDir)
       slug,
       title: data.title || "Untitled",
       content: poemHtml,
+      date: date, // ここで date プロパティを追加
     };
   });
 
@@ -70,8 +73,8 @@ export default defineConfig({
       },
     },
   },
-  /*envPrefix: "VITE_", // ✅ Required for import.meta.env
+  envPrefix: "VITE_", // ✅ Required for import.meta.env
   define: {
     "import.meta.env.VITE_POEMS": JSON.stringify(poems), // ✅ Pass as environment variable
-  },*/
+  },
 });
