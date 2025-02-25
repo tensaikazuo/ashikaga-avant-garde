@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { poems } from '../poems-data';
+import Markdown from "react-markdown";
 
 const Home = () => {
   // ✅ 日付でソート（降順: 新しい日付が先）
@@ -31,7 +32,7 @@ const Home = () => {
       <section>
         <h3>{featuredPoem.title}</h3>
         <p>{formatDate(featuredPoem.date)}</p> {/* ✅ フォーマット済みの日付 */}
-        <div dangerouslySetInnerHTML={{ __html: featuredPoem.content }} />
+        <div><Markdown>{featuredPoem.content}</Markdown></div>
       </section>
 
       <hr />

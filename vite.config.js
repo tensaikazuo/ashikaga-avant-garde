@@ -55,7 +55,7 @@ const poems = fs.readdirSync(poemsDir)
     return {
       slug,
       title: data.title || "Untitled",
-      content: poemHtml,
+      content: mdContent,
       date: date, // ここで date プロパティを追加
     };
   });
