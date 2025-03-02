@@ -40,14 +40,16 @@ const poems = fs.readdirSync(poemsDir)
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>${data.title || "Untitled"}</title>
+        <title>${data.title ? `${data.title} | Ashikaga avant-garde` : "Untitled"}</title>
         <link rel="stylesheet" href="/reset.css">
+        <link rel="stylesheet" href="/main.css">
       </head>
       <body>
         <header id="react-root"></header> <!-- ✅ Reactのコンポーネントをマウントする場所 -->
         <article>
           ${poemHtml}
         </article>
+        <footer><span>2025 © Ashikaga avant-garde</span></footer>
         <script type="module" src="/src/poem-page.jsx"></script> <!-- ✅ Reactのナビゲーションを追加 -->
       </body>
       </html>`
