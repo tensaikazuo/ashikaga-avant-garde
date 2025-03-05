@@ -66,8 +66,35 @@ ul, ol {
 }
 
 li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
 }
+
+/* ol style begins */
+ol {
+  /* list-style-type: decimal; */ /* ✅ 通常の番号付きリスト */
+  font-family: "Noto Serif JP", "Georgia", serif; /* ✅ 読みやすい書籍風フォント */
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-left: 2em; /* ✅ 適度な余白 */
+  padding-left: 0;
+  counter-reset: list-counter; /* ✅ カウンターリセット（装飾用） */
+}
+
+ol li {
+  position: relative;
+  padding-left: 1.6em; /* ✅ 番号とテキストの距離調整 */
+  text-indent: -1.6em; /* ✅ 番号を揃えて読みやすく */
+  counter-increment: list-counter; /* ✅ カウンター増加 */
+}
+
+ol li::before {
+  content: counter(list-counter) "."; /* ✅ 数字＋ピリオド */
+  font-weight: bold;
+  color: #444; /* ✅ 優しいグレー */
+  position: absolute;
+  left: 0;
+}
+/* ol style ends */
 
 a {
   color: #0055a4;
@@ -101,3 +128,9 @@ footer {
   padding-top: 1rem;
   border-top: 1px dashed #ccc;
 }
+
+/* Utility class begins */
+.Align-center {
+  text-align: center;
+}
+/* Utility class ends */

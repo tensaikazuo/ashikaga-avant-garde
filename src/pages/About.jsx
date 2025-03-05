@@ -6,7 +6,7 @@ const About = () => {
     <header>
       <Navbar />
     </header>
-    <h1>About Kazuo</h1>
+    <h1 class="Align-center">About Kazuo</h1>
     <p>A programmer, cyclist, poet</p>
     </>
   )
