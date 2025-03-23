@@ -130,4 +130,7 @@ footer {
 .Align-center {
   text-align: center;
 }
+.Align-right {
+  text-align: right;
+}
 /* Utility class ends */
