@@ -18,10 +18,11 @@ const Poems = () => {
     </header>
     <div lang="en">
       <h1 class="Align-center">Poems</h1>
+      <p>詩作品のアーカイブはこちらから。</p>
       <p>Here is an archive of my poetical works.</p>
     </div>
     <div>
-      <ol>
+      <ol reversed>
         {sortedPoems.map((poem) => (
           <li key={poem.slug}>
             <a href={`/poems/${poem.slug}/`}>{poem.title}</a> -{" "}

@@ -71,29 +71,26 @@ li {
 
 /* ol style begins */
 ol {
-  /* list-style-type: decimal; */ /* ✅ 通常の番号付きリスト */
+  list-style-type: decimal; /* ✅ 通常の番号付きリスト */
   font-family: "Noto Serif JP", "Georgia", serif; /* ✅ 読みやすい書籍風フォント */
   font-size: 1rem;
   line-height: 1.8;
   margin-left: 2em; /* ✅ 適度な余白 */
-  padding-left: 0;
-  counter-reset: list-counter; /* ✅ カウンターリセット（装飾用） */
 }
 
 ol li {
   position: relative;
-  padding-left: 1.6em; /* ✅ 番号とテキストの距離調整 */
-  text-indent: -1.6em; /* ✅ 番号を揃えて読みやすく */
-  counter-increment: list-counter; /* ✅ カウンター増加 */
+  padding-left: 0.5em; /* ✅ 番号とテキストの距離調整 */
 }
 
-ol li::before {
-  content: counter(list-counter) "."; /* ✅ 数字＋ピリオド */
+ol li::marker {
   font-weight: bold;
-  color: #444; /* ✅ 優しいグレー */
-  position: absolute;
-  left: 0;
+  color: #444;
+  min-width: 2.5em;
+  text-align: right;
+  display: inline-block;
 }
+
 /* ol style ends */
 
 a {

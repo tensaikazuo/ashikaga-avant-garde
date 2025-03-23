@@ -11,7 +11,7 @@ import { marked } from "marked"; // ✅ MarkdownをHTMLに変換
 // Get the current directory
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const poemsDir = "./poems";
+const poemsDir = "./docs/poems";
 const outputDir = "./poems"; // Where to generate HTML files
 
 const poems = fs.readdirSync(poemsDir)
