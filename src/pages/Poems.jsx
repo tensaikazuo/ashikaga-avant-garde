@@ -17,7 +17,7 @@ const Poems = () => {
       <Navbar />
     </header>
     <div lang="en">
-      <h1 class="Align-center">Poems</h1>
+      <h1 className="Align-center">Poems</h1>
       <p>詩作品のアーカイブはこちらから。</p>
       <p>Here is an archive of my poetical works.</p>
     </div>

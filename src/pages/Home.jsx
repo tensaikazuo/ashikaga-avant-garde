@@ -14,9 +14,6 @@ const Home = () => {
   // ✅ 最新の作品（ソート済みの先頭）
   const featuredPoems = sortedPoems.slice(0, 5);
 
-  // ✅ 最新の作品を除いたリスト
-  const otherPoems = sortedPoems.slice(5);
-
   // ✅ 日付をフォーマットする関数
   const formatDate = (date) => date.toLocaleDateString("ja-JP");
 
@@ -26,7 +23,7 @@ const Home = () => {
       <Navbar />
     </header>
     <div lang="en">
-      <h1 class="Align-center">Ashikaga avant-garde</h1>
+      <h1 className="Align-center">Ashikaga avant-garde</h1>
       <p>
         一夫のウェブサイトへようこそ。<br />
         作品をお楽しみください。
@@ -42,14 +39,14 @@ const Home = () => {
       {featuredPoems.map((poem, index, array) => (
         <>
         <section key={poem.slug}>
-          <h3 class="Align-center">{poem.title}</h3>
+          <h3 className="Align-center">{poem.title}</h3>
           <div><Markdown>{poem.content}</Markdown></div>
-          <p class="Txt-size-s Align-right">{formatDate(poem.date)}</p> {/* ✅ フォーマット済みの日付 */}
+          <p className="Txt-size-s Align-right">{formatDate(poem.date)}</p> {/* ✅ フォーマット済みの日付 */}
         </section>
         {index !== array.length - 1 && <hr />}
         </>
       ))}
-      <div class="Align-right">
+      <div className="Align-right">
         <a href="/poems/">Go to Poems</a>
       </div>
     </div>
