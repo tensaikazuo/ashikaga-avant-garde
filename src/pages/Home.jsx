@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Navbar } from "../components/Navbar"
 import { poems } from '../poems-data';
 import Markdown from "react-markdown";
 
@@ -11,43 +12,46 @@ const Home = () => {
   }, []);
 
   // ✅ 最新の作品（ソート済みの先頭）
-  const featuredPoem = sortedPoems[0];
+  const featuredPoems = sortedPoems.slice(0, 5);
 
   // ✅ 最新の作品を除いたリスト
-  const otherPoems = sortedPoems.slice(1);
+  const otherPoems = sortedPoems.slice(5);
 
   // ✅ 日付をフォーマットする関数
   const formatDate = (date) => date.toLocaleDateString("ja-JP");
 
   return (
     <>
-    <div>
-      <h1>Ashikaga avant-garde</h1>
-      <p>Welcome to Kazuo's website!</p>
-      <p>You can access to my works here.</p>
+    <header>
+      <Navbar />
+    </header>
+    <div lang="en">
+      <h1 class="Align-center">Ashikaga avant-garde</h1>
+      <p>
+        一夫のウェブサイトへようこそ。<br />
+        作品をお楽しみください。
+      </p>
+      <p>
+        Welcome to Kazuo's website!<br />
+        You can access my works here.
+      </p>
     </div>
     <div>
       <h2>New Poems</h2>
       {/* ✅ 最新の作品を直接表示 */}
-      <section>
-        <h3>{featuredPoem.title}</h3>
-        <p>{formatDate(featuredPoem.date)}</p> {/* ✅ フォーマット済みの日付 */}
-        <div><Markdown>{featuredPoem.content}</Markdown></div>
-      </section>
-
-      <hr />
-
-      {/* ✅ 他の作品をリンクリストとして表示 */}
-      <h2>Other Poems</h2>
-
-      <ul>
-        {otherPoems.map((poem) => (
-          <li key={poem.slug}>
-            <a href={`/poems/${poem.slug}/`}>{poem.title}</a> -{" "}
-            {formatDate(poem.date)} {/* ✅ フォーマット済みの日付 */}
-          </li>
-        ))}
-      </ul>
+      {featuredPoems.map((poem, index, array) => (
+        <>
+        <section key={poem.slug}>
+          <h3 class="Align-center">{poem.title}</h3>
+          <div><Markdown>{poem.content}</Markdown></div>
+          <p class="Txt-size-s Align-right">{formatDate(poem.date)}</p> {/* ✅ フォーマット済みの日付 */}
+        </section>
+        {index !== array.length - 1 && <hr />}
+        </>
+      ))}
+      <div class="Align-right">
+        <a href="/poems/">Go to Poems</a>
+      </div>
     </div>
     </>
   )

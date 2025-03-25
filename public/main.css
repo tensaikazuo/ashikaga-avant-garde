@@ -45,7 +45,9 @@ h1 {
 
 h2 {
   font-size: 1.5rem;
-  border-bottom: 1px solid #ccc;
+  border-bottom-width: 3px;
+  border-bottom-style: double;
+  border-bottom-color: #ccc;
   padding-bottom: 0.5rem;
 }
 
@@ -132,5 +134,8 @@ footer {
 }
 .Align-right {
   text-align: right;
+}
+.Txt-size-s {
+  font-size: 0.9rem;
 }
 /* Utility class ends */
