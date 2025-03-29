@@ -74,6 +74,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         about: resolve(__dirname, "about/index.html"),
+        poems: resolve(__dirname, "poems/index.html"),
         ...Object.fromEntries(
           poems.map(({ slug }) => [`poems/${slug}`, `poems/${slug}/index.html`])
         ),
