@@ -71,6 +71,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     assetsInlineLimit: 0,
+    manifest: true,
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
