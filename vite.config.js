@@ -70,6 +70,7 @@ const poems = fs.readdirSync(poemsDir)
 export default defineConfig({
   plugins: [react()],
   build: {
+    assetsInlineLimit: 0,
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
@@ -78,6 +79,11 @@ export default defineConfig({
         ...Object.fromEntries(
           poems.map(({ slug }) => [`poems/${slug}`, `poems/${slug}/index.html`])
         ),
+      },
+      output: {
+        entryFileNames: 'assets/[name].js', // ✅ JSファイルのファイル名を固定化
+        chunkFileNames: 'assets/[name].js', // ✅ チャンクのファイル名を固定化
+        assetFileNames: 'assets/[name][extname]', // ✅ CSSや画像も固定
       },
     },
   },
